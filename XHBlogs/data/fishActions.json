@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lion",
+    "name": "舞狮头",
+    "duration": 10042
+  },
+  {
+    "id": "look",
+    "name": "东张西望",
+    "duration": 3000
+  },
+  {
+    "id": "stretch",
+    "name": "超大伸懒腰",
+    "duration": 10042
+  },
+  {
+    "id": "yawn",
+    "name": "哈欠连天",
+    "duration": 10042
+  },
+  {
+    "id": "nap",
+    "name": "打瞌睡被惊醒",
+    "duration": 10042
+  },
+  {
+    "id": "cube",
+    "name": "原地专心玩魔方",
+    "duration": 10042
+  },
+  {
+    "id": "code",
+    "name": "写代码",
+    "duration": 10042
+  },
+  {
+    "id": "cat",
+    "name": "撸猫",
+    "duration": 10042
+  },
+  {
+    "id": "hum",
+    "name": "悠闲哼歌",
+    "duration": 10042
+  },
+  {
+    "id": "bubbles",
+    "name": "鲸鱼吐泡泡特效",
+    "duration": 10042
+  },
+  {
+    "id": "dance",
+    "name": "轻快摇摆舞",
+    "duration": 10042
+  },
+  {
+    "id": "hotpot",
+    "name": "涮火锅",
+    "duration": 10042
+  },
+  {
+    "id": "juggle",
+    "name": "三球抛接",
+    "duration": 10042
+  },
+  {
+    "id": "magic",
+    "name": "扑克魔术",
+    "duration": 10042
+  },
+  {
+    "id": "violin",
+    "name": "小提琴演奏",
+    "duration": 10042
+  },
+  {
+    "id": "kite",
+    "name": "放风筝",
+    "duration": 10042
+  },
+  {
+    "id": "gift",
+    "name": "拆礼物",
+    "duration": 10042
+  },
+  {
+    "id": "melon",
+    "name": "吃西瓜",
+    "duration": 10042
+  }
+]

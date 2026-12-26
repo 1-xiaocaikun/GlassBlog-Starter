@@ -1,0 +1,41 @@
+大肥鱼 / Big Fish
+
+Original character and animation: dsh-pet (PC2005-cloud and contributors).
+Source: https://github.com/PC2005-cloud/dsh-pet
+Contributed to XHBlogs by Kai0809v in PR #30:
+https://github.com/heiehiehi/XinghuisamaBlogs/pull/30
+
+Animation assets: CC BY-NC-SA 4.0 (noncommercial).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+idle.webm: 待机呼吸休闲.webm
+happy.webm: 点击回应-开心跃动.webm
+Files renamed; animation bytes unchanged.
+
+poster.png and idle.webp: transparent still and resized 10 fps version of idle.webm.
+look.webp: first 3 seconds of dsh-pet/assets/webm/东张西望.webm, resized at 14 fps.
+Source Git blob: 3ba4edb2cc647c51edd41b5a6c71eeee8c418ed0 (PC2005-cloud/dsh-pet).
+These conversions retain the same CC BY-NC-SA 4.0 license.
+
+Additional actions: PC2005-cloud and dsh-pet contributors, original by @上善无形, design @ZipZipPipe.
+https://github.com/PC2005-cloud/dsh-pet/tree/main/dsh-pet/assets/webm
+Converted from transparent VP9 to 384px animated WebP at 15 fps, CC BY-NC-SA 4.0.
+lion.webp: 舞狮头.webm
+stretch.webp: 超大伸懒腰.webm
+yawn.webp: 哈欠连天.webm
+nap.webp: 打瞌睡被惊醒.webm
+cube.webp: 原地专心玩魔方.webm
+code.webp: 写代码.webm
+cat.webp: 撸猫.webm
+hum.webp: 悠闲哼歌.webm
+bubbles.webp: 鲸鱼吐泡泡特效.webm
+dance.webp: 轻快摇摆舞.webm
+hotpot.webp: 涮火锅.webm
+juggle.webp: 三球抛接.webm
+magic.webp: 扑克魔术.webm
+violin.webp: 小提琴演奏.webm
+kite.webp: 放风筝.webm
+gift.webp: 拆礼物.webm
+melon.webp: 吃西瓜.webm
+
+praise.png: 厉害了我的鲸, dsh-pet/assets/memes/厉害了我的鲸.png (PC2005-cloud/dsh-pet), original PNG, CC BY-NC-SA 4.0.

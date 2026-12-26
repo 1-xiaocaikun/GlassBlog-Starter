@@ -1,0 +1,23 @@
+GlassBlog-Starter · 来源与许可 / Credits and terms
+
+本模板基于 heiehiehi 与贡献者的 XinghuisamaBlogs 0.4.5 定制。
+Based on XinghuisamaBlogs by heiehiehi and contributors.
+https://github.com/heiehiehi/XinghuisamaBlogs
+修改包括单仓库同步、图片校验、界面、示例内容、配置和升级机制。
+Changes include repository synchronization, image validation, UI, samples, settings and updates.
+CC BY-NC 4.0 · 署名、注明修改、仅限非商业使用
+https://creativecommons.org/licenses/by-nc/4.0/ · /LICENSE.txt
+模板源码 / Template: https://github.com/1-xiaocaikun/GlassBlog-Starter
+
+大肥鱼 / Big Fish
+原型 @上善无形，形象设计 @ZipZipPipe。PC2005-cloud 及 dsh-pet 贡献者提供素材。
+https://github.com/PC2005-cloud/dsh-pet
+Kai0809v 在 https://github.com/heiehiehi/XinghuisamaBlogs/pull/30 引入基础动画。
+角色、动画、截帧和转换素材按 CC BY-NC-SA 4.0 署名、非商业、相同方式共享。
+Character and derivative assets: https://creativecommons.org/licenses/by-nc-sa/4.0/
+转换记录 / Asset credits: /pets/xhblogs-big-fish/ATTRIBUTION.txt
+dsh-pet 代码许可 MIT 不替代素材许可。This is an unofficial community character.
+
+Bootstrap Icons © The Bootstrap Authors · MIT · /icons-license.txt
+其他第三方依赖与外部音乐保留各自权利。站主发布的内容不自动适用模板许可。
+Third-party works retain their own terms. Site authors control their own content.

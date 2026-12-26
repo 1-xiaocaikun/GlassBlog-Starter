@@ -1,0 +1,29 @@
+{
+  "activePet": "big-fish",
+  "todoEnabled": false,
+  "bigFishSize": "large",
+  "whisperEnabled": true,
+  "whisperMinutes": 5,
+  "actionSeconds": 30,
+  "actions": [
+    "lion",
+    "look",
+    "stretch",
+    "yawn",
+    "nap",
+    "cube",
+    "code",
+    "cat",
+    "hum",
+    "bubbles",
+    "dance",
+    "hotpot",
+    "juggle",
+    "magic",
+    "violin",
+    "kite",
+    "gift",
+    "melon"
+  ],
+  "clickEnabled": true
+}
