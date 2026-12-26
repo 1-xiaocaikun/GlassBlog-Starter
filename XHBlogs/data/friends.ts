@@ -3,11 +3,11 @@ export interface Friend { id: string; name: string; url: string; description: st
 
 export const friendsData: Friend[] = [
   {
-    "id": "demo",
-    "name": "灯塔笔记",
-    "url": "https://example.org",
-    "description": "一位虚构邻居的旅行日志。",
-    "avatar": "/images/avatar.png",
-    "themeColor": "#3b91a4"
+    "id": "zjliao",
+    "name": "不赶时间站",
+    "url": "https://www.zjliao.top/",
+    "description": "ZJLiao的数字自留地",
+    "avatar": "/images/zjliao.webp",
+    "themeColor": "#9162c9"
   }
 ];

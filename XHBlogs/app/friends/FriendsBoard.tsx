@@ -2,7 +2,7 @@
 
 import { discussions } from '../../lib/discussions';
 import { imageUrl } from '@/lib/imageUrls';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import BackButton from '../../components/BackButton';
 import { friendsData } from '../../data/friends';
@@ -27,8 +27,9 @@ export default function FriendsBoard() {
   // 🌟 控制复制按钮的状态
   const [isCopied, setIsCopied] = useState(false);
 
-  // 🌟 直接从 siteConfig 读取申请格式
-  const applyFormat = siteConfig.friendLinkApplyFormat;
+  const [origin, setOrigin] = useState('');
+  useEffect(() => { setOrigin(window.location.origin); }, []);
+  const applyFormat = siteConfig.friendLinkApplyFormat.replaceAll('{origin}', origin);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(applyFormat);
@@ -46,10 +47,10 @@ export default function FriendsBoard() {
         </div>
         <div className="text-center md:text-left w-full px-2 md:px-0">
           <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-widest drop-shadow-sm uppercase">
-            云端引力
+            友链
           </h1>
           <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif">
-            那些散落在赛博宇宙各处的有趣灵魂与神经节点。
+            从这里出发，去朋友家坐坐。
           </p>
         </div>
       </div>
@@ -58,7 +59,7 @@ export default function FriendsBoard() {
         variants={containerVariants}
         initial="hidden"
         animate="show"
-        className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6"
+        className={friendsData.length === 1 ? 'max-w-lg mx-auto' : 'grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6'}
       >
         {friendsData.map((friend) => (
           <motion.div key={friend.id} variants={itemVariants} className="h-full">
@@ -99,7 +100,7 @@ export default function FriendsBoard() {
         ))}
       </motion.div>
 
-      {discussions && <>
+      {applyFormat && (
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -108,10 +109,10 @@ export default function FriendsBoard() {
         className="mt-14 md:mt-20 bg-white/40 dark:bg-slate-800/40 backdrop-blur-xl border border-white/50 dark:border-slate-700/50 rounded-2xl md:rounded-3xl p-5 md:p-8 max-w-3xl mx-auto text-center shadow-lg md:shadow-xl relative"
       >
         <h2 className="text-lg md:text-2xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-wider">
-          ✨ 建立神经连接
+          交换友链
         </h2>
         <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif mb-4 md:mb-6">
-          欢迎各位大佬交换友链！请一键复制下方格式，并在底部的 友链评论区申请：
+          {discussions ? '复制本站名片，在下方留言区留下你的网站。' : '点击复制按钮，即可带走本站名片。'}
         </p>
 
         {/* 代码展示框 & 一键复制按钮 */}
@@ -137,17 +138,18 @@ export default function FriendsBoard() {
           </button>
         </div>
 
-        <div className="mt-6 md:mt-8">
+        {discussions && <div className="mt-6 md:mt-8">
           <a
             href="#friends-comments"
             className="inline-block px-6 py-2.5 md:px-8 md:py-3 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white rounded-full text-sm md:text-base font-bold tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/30"
           >
             前往留言区申请 👇
           </a>
-        </div>
-      </motion.div>
+        </div>}
+      </motion.div>)}
 
       {/* Giscus 评论区 */}
+      {discussions && (
       <motion.div
         id="friends-comments"
         className="mt-12 md:mt-16 scroll-mt-24 px-2 md:px-0"
@@ -159,14 +161,14 @@ export default function FriendsBoard() {
         <div className="flex items-center justify-center gap-2 md:gap-3 mb-4 md:mb-6">
           <span className="w-8 md:w-12 h-[1px] bg-slate-300 dark:bg-slate-700"></span>
           <h3 className="text-sm md:text-xl font-bold text-slate-800 dark:text-gray-200 tracking-widest uppercase">
-            终端留言板
+            友链留言板
           </h3>
           <span className="w-8 md:w-12 h-[1px] bg-slate-300 dark:bg-slate-700"></span>
         </div>
 
         {/* 渲染评论组件 */}
         <Comments />
-      </motion.div></>}
+      </motion.div>)}
 
     </div>
   );

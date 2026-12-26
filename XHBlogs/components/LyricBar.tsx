@@ -10,7 +10,7 @@ export default function LyricBar() {
     setDisplayedLyric("");
     let i = 0;
     const targetText = currentLyric || "";
-    if (!targetText) return;
+    if (!targetText || !isPlaying) return;
 
     const typingInterval = setInterval(() => {
       if (i <= targetText.length) {
@@ -22,9 +22,9 @@ export default function LyricBar() {
     }, 50);
 
     return () => clearInterval(typingInterval);
-  }, [currentLyric]);
+  }, [currentLyric, isPlaying]);
 
-  if (!currentSong) return null;
+  if (!currentSong || !isPlaying) return null;
 
   // 这里的波浪数据，方便循环渲染，减少代码冗余
   const waves = [

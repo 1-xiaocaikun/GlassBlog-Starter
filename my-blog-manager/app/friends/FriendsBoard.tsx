@@ -63,7 +63,7 @@ export default function FriendsBoard() {
         id: `friend_${Date.now()}`,
         name: data.name!,
         url: data.url!,
-        avatar: data.avatar || '/images/dawn.webp',
+        avatar: data.avatar || '/images/briefing-default.svg',
         description: data.description || '这位朋友很神秘，什么都没写。',
         themeColor: data.themeColor || '#6366f1'
       };
@@ -149,8 +149,8 @@ export default function FriendsBoard() {
           <BackButton />
         </div>
         <div className="text-center md:text-left w-full">
-          <h1 className="text-4xl font-black text-slate-900 dark:text-white mb-4 tracking-widest drop-shadow-sm uppercase">云端引力</h1>
-          <p className="text-slate-600 dark:text-slate-400 font-serif">那些散落在赛博宇宙各处的有趣灵魂与神经节点。</p>
+          <h1 className="text-4xl font-black text-slate-900 dark:text-white mb-4 tracking-widest drop-shadow-sm uppercase">友链</h1>
+          <p className="text-slate-600 dark:text-slate-400 font-serif">从这里出发，去朋友家坐坐。</p>
         </div>
       </div>
 
@@ -200,10 +200,10 @@ export default function FriendsBoard() {
         className="mt-14 md:mt-20 bg-white/40 dark:bg-slate-800/40 backdrop-blur-xl border border-white/50 dark:border-slate-700/50 rounded-2xl md:rounded-3xl p-5 md:p-8 max-w-3xl mx-auto text-center shadow-lg md:shadow-xl relative"
       >
         <h2 className="text-lg md:text-2xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-wider">
-          ✨ 建立神经连接
+          交换友链
         </h2>
         <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif mb-4 md:mb-6">
-          欢迎各位大佬交换友链！请一键复制下方格式，并在底部的 友链评论区申请：
+          名片中的 {"{origin}"} 会在前台替换成实际访问地址。
         </p>
 
         <div className="relative bg-slate-100/60 dark:bg-slate-900/60 rounded-xl md:rounded-2xl p-4 md:p-5 text-left inline-block w-full max-w-md border border-slate-200/50 dark:border-slate-700/50 group overflow-hidden">
@@ -250,7 +250,7 @@ export default function FriendsBoard() {
         <div className="flex items-center justify-center gap-2 md:gap-3 mb-4 md:mb-6">
           <span className="w-8 md:w-12 h-[1px] bg-slate-300 dark:bg-slate-700"></span>
           <h3 className="text-sm md:text-xl font-bold text-slate-800 dark:text-gray-200 tracking-widest uppercase">
-            终端留言板
+            友链留言板
           </h3>
           <span className="w-8 md:w-12 h-[1px] bg-slate-300 dark:bg-slate-700"></span>
         </div>

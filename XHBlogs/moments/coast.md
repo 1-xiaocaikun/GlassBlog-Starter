@@ -1,7 +1,8 @@
 ---
-date: "2026-01-02 08:30"
-location: 晴屿灯塔
-images: [/images/dawn.webp]
+title: "收工"
+date: "2026-07-26 17:50:00"
+location: "星汐邮局"
+images: ["/images/desk.webp"]
 ---
 
-等到了第一班渡船，也等到了日出。
+今天提前五分钟关门，去码头接一位坐错船的朋友。猫已经替我把桌子收好了。

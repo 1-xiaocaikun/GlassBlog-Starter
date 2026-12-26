@@ -43,14 +43,14 @@ export default function Home() {
   const allChatters = contentIndex('chatters').sort(newestFirst)
     .map(({ slug, title, description, content, cover, date }) => ({
       slug, title: title || '碎片记录', description: description || content.slice(0, 60),
-      cover: cover || '/images/dawn.webp',
+      cover: cover || siteConfig.defaultPostCover,
       date, formattedDate: formatUpdateTime(date),
     }));
-  const top5Chatters = allChatters.length > 0 ? allChatters.slice(0, 5) : [{ slug: 'none', title: '暂无记录', description: '记录一段思绪...', cover: '/images/dawn.webp', date: '', formattedDate: '' }];
+  const top5Chatters = allChatters.length > 0 ? allChatters.slice(0, 5) : [{ slug: 'none', title: '暂无记录', description: '记录一段思绪...', cover: siteConfig.defaultPostCover, date: '', formattedDate: '' }];
 
   const chatterCount = allChatters.length;
   const realPhotoCount = albums.reduce((total, album) => total + album.photos.length, 0);
-  const latestAlbum = albums.length > 0 ? albums[0] : { id: '', title: '照片墙', description: '查看摄影', cover: siteConfig.photoWallImage, date: '' };
+  const latestAlbum = albums.length > 0 ? albums[0] : { id: '', title: '照片墙', description: '暂无照片', cover: siteConfig.photoWallImage, date: '' };
 
   return (
     <ToastProvider>
@@ -74,7 +74,7 @@ export default function Home() {
               </div>
 
               {/* 歌词栏 */}
-              <div className="w-full mt-[-10px]"><LyricBar/></div>
+              <div className="w-full empty:hidden"><LyricBar/></div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch">
                 <div className="md:col-span-4 h-full">
@@ -82,10 +82,10 @@ export default function Home() {
                 </div>
                 <div className="md:col-span-8 flex flex-col gap-6 h-full">
                   <Link href="/photowall" className="flex-1 rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 hover:scale-[1.02] relative group min-h-[220px]">
-                    <img src={latestAlbum.cover} className="w-full h-full absolute inset-0 object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"/>
-                    <div className="absolute inset-0 bg-black/20 dark:bg-black/50 group-hover:bg-transparent transition-colors duration-500"></div>
+                    <img alt="" src={latestAlbum.cover} className="w-full h-full absolute inset-0 object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"/>
+                    <div className="absolute inset-0 bg-linear-to-tr from-slate-950/80 via-slate-950/10 to-transparent"></div>
                     <div className="absolute bottom-6 left-6 right-6">
-                      <h3 className="text-3xl font-bold text-white mb-2 underline decoration-pink-400">{latestAlbum.title}</h3>
+                      <h3 className="text-3xl font-bold text-white mb-2 drop-shadow-md">{latestAlbum.title}</h3>
                       <p className="text-white/90 text-lg line-clamp-1">{latestAlbum.description}</p>
                     </div>
                   </Link>

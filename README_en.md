@@ -4,7 +4,7 @@
 
 This noncommercial personal blog template builds on [heiehiehi / XinghuisamaBlogs](https://github.com/heiehiehi/XinghuisamaBlogs) 0.4.5 and its contributors. Changes include single-repository publishing, media validation, local editing, pet actions, neutral sample data, and an independent updater. The blog is distributed under [CC BY-NC 4.0](LICENSE). Credit the original creators, preserve notices and license links, and identify your changes. Commercial use is excluded.
 
-The Big Fish character is a community creation based on work by @上善无形 and @ZipZipPipe. [PC2005-cloud / dsh-pet](https://github.com/PC2005-cloud/dsh-pet) licenses its code under MIT. The character, animations, conversions and screenshots featuring the character are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep attribution and share adaptations under the same terms. See [asset credits](XHBlogs/public/pets/xhblogs-big-fish/ATTRIBUTION.txt), [Kai0809v’s animation contribution](https://github.com/heiehiehi/XinghuisamaBlogs/pull/30), [Lumid0uce’s sanitization contribution](https://github.com/heiehiehi/XinghuisamaBlogs/pull/32), [Bootstrap Icons MIT notice](XHBlogs/public/icons-license.txt) and [site notices](XHBlogs/public/NOTICE.txt). Other third-party works retain their own terms. Only track identifiers are included.
+The Big Fish character is a community creation based on work by @上善无形 and @ZipZipPipe. [PC2005-cloud / dsh-pet](https://github.com/PC2005-cloud/dsh-pet) licenses its code under MIT. The character, animations, conversions and screenshots featuring the character are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep attribution and share adaptations under the same terms. See [asset credits](XHBlogs/public/pets/xhblogs-big-fish/ATTRIBUTION.txt), [Kai0809v’s animation contribution](https://github.com/heiehiehi/XinghuisamaBlogs/pull/30), [Lumid0uce’s sanitization contribution](https://github.com/heiehiehi/XinghuisamaBlogs/pull/32), [Bootstrap Icons MIT notice](XHBlogs/public/icons-license.txt) and [site notices](XHBlogs/public/NOTICE.txt). Other third-party works retain their own terms. The default playlist references three NetEase IDs from XinghuisamaBlogs. No audio files are included.
 
 [中文完整教程](README.md) · [Create your own repository](https://github.com/1-xiaocaikun/GlassBlog-Starter/generate)
 
@@ -12,7 +12,9 @@ The Big Fish character is a community creation based on work by @上善无形 an
 
 A Next.js blog with Markdown, notes, short updates, albums, a timeline, search, music and an interactive pet. A local Python console is included for editing and publishing. Illustrations and posts belong to a fictional sample site.
 
-![Sample homepage](docs/home.png)
+[![Star Tide Post Office](XHBlogs/public/images/island.webp)](https://glassblog-test.vercel.app/)
+
+[Open the demo](https://glassblog-test.vercel.app/). The template uses its own summer festival illustration in place of one personal wallpaper on the demo. Only the XHBlogs directory is deployed.
 
 ## Launch on Vercel
 
@@ -23,7 +25,7 @@ A Next.js blog with Markdown, notes, short updates, albums, a timeline, search, 
 
 ## Make it yours
 
-Change `title`, `authorName`, `bio`, `signature`, `buildDate` and the image paths in [siteConfig.ts](XHBlogs/siteConfig.ts). Keep this public file free of secrets. Replace the about page, sample posts, friends and photos using the [Chinese guide](README.md). Files in `XHBlogs/public/images/` are served from `/images/`. Remove personal metadata before uploading.
+Change `title`, `authorName`, `bio`, `signature`, `buildDate` and the image paths in [siteConfig.ts](XHBlogs/siteConfig.ts). Keep this public file free of secrets. Replace the about page, sample posts, contact placeholders, projects, friends and photos using the [Chinese guide](README.md). Files in `XHBlogs/public/images/` are served from `/images/`. Remove personal metadata before uploading.
 
 Use Node.js 22 or 24 LTS and Git to preview locally. Replace the URL with your own.
 

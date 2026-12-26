@@ -38,10 +38,10 @@ export default function ProfileCard({ postCount, chatterCount, photoCount }: { p
 
       <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-1 justify-around divide-x divide-slate-400/20">
-          <StatItem href="/timeline" count={postCount} label="文章" color="text-indigo-600 dark:text-indigo-400" />
-          <StatItem href="/chatter" count={chatterCount} label="杂谈" color="text-purple-600 dark:text-purple-400" />
-          <StatItem href="/photowall" count={photoCount} label="照片" color="text-pink-600 dark:text-pink-400" />
-          <StatItem href="/music" count={musicCount} label="音乐" color="text-teal-600 dark:text-teal-400" />
+          <StatItem href="/timeline" count={postCount} label="文章" color="text-indigo-700 dark:text-indigo-300" />
+          <StatItem href="/chatter" count={chatterCount} label="杂谈" color="text-purple-700 dark:text-purple-300" />
+          <StatItem href="/photowall" count={photoCount} label="照片" color="text-pink-700 dark:text-pink-300" />
+          <StatItem href="/music" count={musicCount} label="音乐" color="text-teal-700 dark:text-teal-300" />
         </div>
         <ClientSocials />
       </div>
@@ -53,7 +53,7 @@ function StatItem({ count, label, color, href }: { href:string; count: number, l
   return (
     <Link href={href} className="min-w-12 flex-1 text-center group/stat px-1">
       <div className={`text-xl md:text-2xl font-black ${color} transition-transform group-hover/stat:scale-110`}>{count}</div>
-      <div className="text-[9px] md:text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-0.5">{label}</div>
+      <div className="text-[11px] md:text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-widest mt-0.5">{label}</div>
     </Link>
   );
 }

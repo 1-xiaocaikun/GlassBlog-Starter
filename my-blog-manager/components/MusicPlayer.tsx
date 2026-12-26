@@ -72,7 +72,7 @@ export default function MusicPage() {
     );
   }
 
-  const songCover = currentSong.cover || "/images/dawn.webp";
+  const songCover = currentSong.cover || "/images/briefing-default.svg";
 
   return (
     <div className="min-h-screen relative pb-10 flex flex-col">

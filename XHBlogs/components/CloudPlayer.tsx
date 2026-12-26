@@ -1,4 +1,6 @@
 "use client";
+import { imageUrl } from '@/lib/imageUrls';
+import { siteConfig } from "../siteConfig";
 import { useEffect, useState } from 'react';
 import { useMusic } from './MusicProvider';
 // 🌟 核心引入：Next.js 路由钩子
@@ -21,7 +23,7 @@ export default function CloudPlayer() {
     let i = 0;
     setDisplayedLyric("");
     const target = currentLyric || "";
-    if (!target) return;
+    if (!target || !isPlaying) return;
 
     const typingInterval = setInterval(() => {
       if (i <= target.length) {
@@ -33,13 +35,22 @@ export default function CloudPlayer() {
     }, 50);
 
     return () => clearInterval(typingInterval);
-  }, [currentLyric]);
+  }, [currentLyric, isPlaying]);
 
-  if (isLoading) {
+  // Keep the music card usable when the external service is slow or unavailable.
+  if (siteConfig.cloudMusicIds.length && (isLoading || !currentSong)) {
     return (
-      <button type="button" aria-label="立即加载歌单" onClick={()=>document.dispatchEvent(new Event('blog:music'))} className="h-full w-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl p-6 flex flex-col items-center justify-center transition-colors duration-700">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <span className="text-slate-800 dark:text-white font-bold tracking-widest animate-pulse text-sm">CONNECTING...</span>
+      <button type="button" onClick={() => router.push('/music')}
+        className="group relative flex min-h-52 h-full w-full items-end overflow-hidden rounded-3xl border border-white/35 bg-slate-800 p-7 text-left text-white shadow-xl">
+        <img src={imageUrl(siteConfig.defaultPostCover)} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <span className="absolute inset-0 bg-linear-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
+        <span className="relative flex w-full items-center justify-between">
+          <span>
+            <span className="block text-xl font-bold">我的歌单</span>
+            <span className="mt-1 block text-sm text-white/90">{siteConfig.cloudMusicIds.length} 首 · {isLoading ? '正在连接网易云音乐' : '打开音乐页重试'}</span>
+          </span>
+          <span aria-hidden="true" className="grid size-12 place-items-center rounded-full border border-white/60 bg-white/20 text-2xl backdrop-blur-sm">♫</span>
+        </span>
       </button>
     );
   }
@@ -50,8 +61,7 @@ export default function CloudPlayer() {
         <div className="w-16 h-16 mb-4 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shadow-inner opacity-50">
           <svg className="w-8 h-8 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
         </div>
-        <span className="text-slate-500 dark:text-slate-400 font-bold tracking-widest text-xs uppercase">音乐暂未加载</span>
-        <span className="text-[10px] text-slate-400 mt-1">联网后可在音乐页查看歌单</span>
+        <span className="text-slate-500 dark:text-slate-400 font-bold tracking-widest text-xs uppercase">暂无音乐</span>
       </div>
     );
   }
@@ -119,7 +129,7 @@ export default function CloudPlayer() {
         </div>
 
         <div className="relative z-10 mb-2 h-6 overflow-hidden">
-           <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 truncate">{displayedLyric}</p>
+           <p className="text-xs font-bold text-indigo-800 dark:text-indigo-200 truncate">{isPlaying ? displayedLyric : `网易云音乐 · ${playlist.length} 首`}</p>
         </div>
 
         <div className="relative z-10 mt-auto">
@@ -131,7 +141,7 @@ export default function CloudPlayer() {
           >
             <span className="w-10 text-right">{formatTime(currentTime)}</span>
             <input
-              type="range" min="0" max="100"
+              aria-label="播放进度" type="range" min="0" max="100"
               value={progress}
               onChange={safeHandleSeek}
               className="flex-1 h-1.5 bg-white/40 dark:bg-slate-700/50 rounded-full appearance-none outline-none cursor-pointer shadow-inner"
@@ -142,15 +152,15 @@ export default function CloudPlayer() {
 
           {/* 🌟 核心拦截：使用我们上面写的 safe 函数，阻止事件冒泡 */}
           <div className="flex items-center justify-center gap-6">
-            <button onClick={safePrevSong} className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm relative z-20">
+            <button aria-label="上一首" onClick={safePrevSong} className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm relative z-20">
                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
 
-            <button onClick={safeTogglePlay} className="w-12 h-12 bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-600 hover:scale-110 transition-all border-2 border-white/50 dark:border-slate-600 relative z-20">
+            <button aria-label={isPlaying ? "暂停" : "播放"} onClick={safeTogglePlay} className="w-12 h-12 bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-600 hover:scale-110 transition-all border-2 border-white/50 dark:border-slate-600 relative z-20">
               {isPlaying ? <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg> : <svg className="w-5 h-5 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>}
             </button>
 
-            <button onClick={safeNextSong} className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm relative z-20">
+            <button aria-label="下一首" onClick={safeNextSong} className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm relative z-20">
                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
           </div>

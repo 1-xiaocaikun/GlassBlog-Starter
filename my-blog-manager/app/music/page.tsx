@@ -114,7 +114,7 @@ function MusicPlayerPanel() {
     );
   }
 
-  const songCover = currentSong.cover || "/images/dawn.webp";
+  const songCover = currentSong.cover || "/images/briefing-default.svg";
 
   return (
     <div className="relative flex flex-col">

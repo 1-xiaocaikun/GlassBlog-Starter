@@ -65,7 +65,7 @@ export default function CloudPlayer({ songIds }: { songIds: string[] }) {
               id: song.id,
               title: song.name || '未知歌曲',
               artist: song.artist || '未知歌手',
-              cover: song.cover || '/images/dawn.webp',
+              cover: song.cover || '/images/briefing-default.svg',
               src: song.url,
               lrcUrl: song.lrc
             };

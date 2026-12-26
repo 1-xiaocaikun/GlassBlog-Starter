@@ -1,3 +1,26 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "hint": "获取博客模板",
+      "action": "url",
+      "icon": "github",
+      "value": "https://github.com/1-xiaocaikun/GlassBlog-Starter",
+      "visible": true,
+      "image": "",
+      "qr": ""
+    },
+    {
+      "id": "email",
+      "name": "邮箱",
+      "hint": "示例地址，仅供展示",
+      "action": "copy",
+      "icon": "email",
+      "value": "hello@example.com",
+      "visible": true,
+      "image": "",
+      "qr": ""
+    }
+  ]
 }

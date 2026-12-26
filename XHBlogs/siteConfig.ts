@@ -2,37 +2,37 @@
 
 export const siteConfig = {
   // 1. 网站标题与博主信息
-  title: "晴屿手记",
-  faviconUrl: "/images/avatar.png",
-  authorName: "小屿",
-  bio: "写一点代码，拍一点风景。",
-  signature: "在海风里收集日常。",
+  title: "星汐邮局",
+  faviconUrl: "/images/portrait.webp",
+  authorName: "小汐",
+  bio: "住在海边的插画师，周末去邮局值班。\n喜欢拍云、听歌，也给猫画肖像。",
+  signature: "寄给你一片刚刚晒干的海。",
 
-  navTitle: "晴屿",
+  navTitle: "星汐",
 
   // 👇 【新增】导航栏中间的那个后缀/分隔符（默认是 の）
-  navSuffix: "·",
+  navSuffix: "✦",
 
-  navAfter: "手记",
+  navAfter: "邮局",
 
   // 2. 头像设置 (支持网络链接，或将图片放入 public 文件夹后使用 "/me.jpg")
-  avatarUrl: "/images/avatar.png",
+  avatarUrl: "/images/portrait.webp",
 
   // 3. 网站背景设置 (二选一)
-  // 如果想用纯图片背景，请在下面 bgImage 写路径，并将 useGradient 设为 false
+  // 图片背景用 bgImages，渐变背景将 useGradient 设为 true
   useGradient: false,
   themeColors: ["#a18cd1", "#fbc2eb", "#a1c4fd", "#c2e9fb"], // 呼吸流动的颜色组合
-// 修改这里：变成图片数组
+  // 设置壁纸组后，优先显示当前组内的图片。
   bgGroups: [],
   activeBgGroup: "default",
-  bgImages: ["/images/dawn.webp"],
+  bgImages: ["/images/tide.webp", "/images/bridge.webp"],
 
   // 4. 文章默认封面图 (当 Markdown 没写 cover 时显示)
-  defaultPostCover: "/images/island.webp",
+  defaultPostCover: "/images/desk.webp",
 
   // 5. 首页照片墙预览图
-  photoWallImage: "/images/dusk.webp",
-  cloudMusicIds: ["416892296", "2163681992", "2674721393", "2155423470", "3361076230", "3421429927", "2034615687", "2155422573", "2054026768", "1859390262", "1899983984"],
+  photoWallImage: "/images/island.webp",
+  cloudMusicIds: ["1809646618", "3361076230", "1859390262"],
   social: {
     github: "",
     email: "",
@@ -41,21 +41,21 @@ export const siteConfig = {
     starRail: "",
   },
   counts: {
-    photos: 2,
+    photos: 6,
   },
-  chatterTitle: "岛上杂谈",
-  chatterDescription: "慢慢想，慢慢写。",
+  chatterTitle: "柜台边的杂谈",
+  chatterDescription: "等墨水晾干的几分钟，适合写点小事。",
 
 
   // 👇 【新增】：全局背景弹幕配置
-  danmakuList: ["今天的天空是什么颜色？", "欢迎靠岸", "记得给自己留一点空白"],
+  danmakuList: ["今天的信已投递 ✉", "鲸鱼从灯塔上空游过", "窗台的猫睡着了", "下一班船，开往夏天", "记得带一支笔", "请收下这枚月亮邮戳"],
   giscusConfig: {
     repo: "",
     repoId: "",
     category: "",
     categoryId: "",
   },
-  buildDate: "2026-01-01T00:00",
+  buildDate: "2026-06-01T09:00",
   footerBadges: [{"name": "Next.js 16", "color": "text-sky-500", "svg": "<path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z\"/>"}, {"name": "React 19", "color": "text-cyan-400", "svg": "<path d=\"M12 22.6l-9.8-5.6V5.6L12 0l9.8 5.6v11.4l-9.8 5.6zm-8.2-6.5l8.2 4.7 8.2-4.7V7.5L12 2.8 3.8 7.5v8.6z\"/>"}, {"name": "Tailwind 4", "color": "text-teal-400", "svg": "<path d=\"M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624C13.666,10.618,15.027,12,18.001,12 c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624c1.177,1.194,2.538,2.576,5.512,2.576 c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624C10.337,13.382,8.976,12,6.001,12z\"/>"}],
   icpConfig: {
     name: "",
@@ -77,6 +77,7 @@ export const siteConfig = {
     temperature: 0.85,
   },
 
-  friendLinkApplyFormat: "名称：晴屿手记\n简介：小屿的博客\n链接：https://example.org\n头像：https://example.org/images/avatar.png",
+  // 友链页会把 {origin} 替换成当前站点的完整域名。
+  friendLinkApplyFormat: "名称：星汐邮局\n简介：小汐的海边插画与日常手记\n链接：{origin}\n头像：{origin}/images/portrait.webp",
 
 };

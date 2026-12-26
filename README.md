@@ -1,5 +1,9 @@
 # GlassBlog-Starter
 
+[在线体验星汐邮局](https://glassblog-test.vercel.app/) · [使用模板](https://github.com/1-xiaocaikun/GlassBlog-Starter/generate) · [English](README_en.md)
+
+[![星汐邮局 · 鲸落星海](XHBlogs/public/images/island.webp)](https://glassblog-test.vercel.app/)
+
 ## 01 · 来源与许可
 
 本项目基于 [heiehiehi / XinghuisamaBlogs](https://github.com/heiehiehi/XinghuisamaBlogs) 0.4.5 及其贡献者的工作定制，供个人学习、分享和非商业建站使用。公开版整合了单仓库发布、内容同步、图片校验、宠物动作、选刊和独立更新器，重写了初始配置、示例内容和教程。与上游版本独立维护。
@@ -13,17 +17,17 @@
 | [Lumid0uce 的 PR #32](https://github.com/heiehiehi/XinghuisamaBlogs/pull/32) | Markdown 内容净化相关贡献。 |
 | [Bootstrap Icons](XHBlogs/public/icons-license.txt) | 图标保留原作者的 MIT 声明。其余依赖遵循各自许可证。 |
 
-模板附带虚构内容、海岸示例插图与猫咪图，默认音乐配置仅保存 11 个曲目 ID。外部音乐的权利归相应权利人所有。发布者自行确认新增文章、图片、音频的授权。站主原创内容不会因使用模板而自动采用模板许可。
+模板附带虚构人物和故事、海边插画与猫咪图。月夜飞鹤图来自上游项目，不赶时间站的头像仅用于该站友链。详细出处见[素材说明](XHBlogs/public/NOTICE.txt)。默认沿用原项目的 3 个网易云曲目 ID。外部音乐的权利归相应权利人所有。发布者自行确认新增文章、图片、音频的授权。站主原创内容不会因使用模板而自动采用模板许可。
 
 [English quick start](README_en.md) · [从模板创建博客](https://github.com/1-xiaocaikun/GlassBlog-Starter/generate) · [稳定版](https://github.com/1-xiaocaikun/GlassBlog-Starter/releases/latest)
 
 ## 02 · 先看看效果
 
-示例站「晴屿手记」提供文章、说说、杂谈、相册、时间线、搜索、友链、音乐与可拖动宠物。评论、AI 聊天、选刊、外部图床按需启用。截图取自本地示例，音乐服务不可用时仍能阅读。
+示例站「星汐邮局」里有一位周末值班的插画师、一只猫和一封找不到地址的信。首次部署就能看到 2 篇文章、2 篇杂谈、3 条说说、2 本相册、3 个项目和一张友链名片。评论、AI 聊天、选刊、外部图床按需启用。
 
-![晴屿手记的桌面首页，包含名片、文章、相册和大肥鱼](docs/home.png)
+[读一封信](https://glassblog-test.vercel.app/posts/hello) · [翻看相册](https://glassblog-test.vercel.app/photowall) · [逛逛友链](https://glassblog-test.vercel.app/friends)
 
-[手机首页](docs/phone.png) · [文章页](docs/article.png) · [本地控制台](docs/console.png)
+插画随项目保存在站内。在线演示站另有一张站主个人网站的轮播壁纸，开源模板使用随附的夏夜祭插画。
 
 **只想先上线？完成第 03 和 04 节即可。** 在 GitHub 网页就能编辑文章。第 05 节起介绍本地管理方式。[购买域名](#domain)是可选步骤。
 
@@ -45,14 +49,14 @@
 | 项目设置 | 应填内容 |
 | --- | --- |
 | Project Name | 任意可用名称，例如 `my-blog` |
-| Root Directory | 点击 **Edit**，选择 **`XHBlogs`**，注意大小写 |
+| Root Directory | 选择 **`XHBlogs`**。检测到多个应用时只导入该目录，保留管理端在本机 |
 | Framework Preset | Next.js |
 | Install Command | 默认即可。使用 npm 时可设为 `npm ci` |
 | Build Command | `npm run build`，会先检查图片，再构建 Next.js |
 | Output Directory | 保持 Next.js 默认值 |
 | Environment Variables | 首次部署留空 |
 
-点击 **Deploy**。状态变为 **Ready** 后点 **Visit** 打开平台分配的 `.vercel.app` 地址。首页应出现「晴屿手记」。打开文章、相册和说说，检查图片可见。控制台只在本机运行，保留服务端 API 需要 Next.js 运行环境。
+点击 **Deploy**。状态变为 **Ready** 后点 **Visit** 打开平台分配的 `.vercel.app` 地址。首页应出现「星汐邮局」。打开文章、相册和说说，检查图片可见。控制台只在本机运行，保留服务端 API 需要 Next.js 运行环境。
 
 参考 [GitHub 模板创建说明](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) 和 [Vercel 多目录项目说明](https://vercel.com/docs/monorepos)。
 
@@ -75,7 +79,14 @@
 
 图片放在 `XHBlogs/public/images/`。例如 `avatar.png` 对应 `/images/avatar.png`。建议上传前移除位置、拍摄时间等元数据，避免上传证件、聊天记录或带账号的截图。
 
-**清理示例**时，先备份已修改的作品。仅删除仍是示例的 `posts/hello.md`、`chatters/window.md` 和 `moments/coast.md`。保留 `friends.ts` 与 `albums.ts` 的类型和导出语句，把示例数组改成 `[]`。换掉关于页、壁纸、头像和封面后再清理无引用的图片。检查首页、时间线、`/api/mobile/index` 和手机视图。若已使用控制台，先完成本机同步，避免两处同时改同一篇内容。
+**换掉示例内容**
+
+先备份改过的作品。使用控制台时先完成本机同步，再选择一个地方编辑。
+
+- 文章在 `posts/hello.md`、`posts/palette.md`，杂谈在 `chatters/window.md`、`chatters/moon.md`，说说在 `moments/coast.md`、`moments/goldfish.md`、`moments/whale.md`。只删仍是示例的文件，更新关于页的链接。
+- 保留 `data/friends.ts`、`data/albums.ts` 和 `data/projects.ts` 的类型与导出语句，把不需要的示例数组改成 `[]`。相册变更记录在 `data/photoActivity.json`。删除对应记录后同步修改 `counts.photos`。
+- 修改 `data/contacts.json` 中的模板链接和占位邮箱，或把 `items` 清空。友链名片里的 `{origin}` 在前台自动变成当前网站地址。备案字段默认留空。
+- 先换头像、封面、壁纸和文章引用，再清理未使用的图片。检查首页、时间线、`/api/mobile/index` 和手机视图。
 
 ## 05 · 本地预览与控制台
 
@@ -100,7 +111,7 @@ npm run dev
 4. 打开 **项目仓库设置**，检查识别到的 `origin` 和当前分支，确认它们指向自己的站点。先通过 Git 完成 HTTPS 或 SSH 登录，确认提交身份已配置。只有明确确认目标后，控制台才能推送。
 5. 点击 **仅同步源码** 发布站点设置和程序修改。内容另用 **发布内容**。等待 Vercel 完成部署。
 
-![控制台个人名片与导航设置](docs/console.png)
+![控制台个人名片与导航设置（旧版示例数据）](docs/console.png)
 
 ![尚未连接时的仓库设置，确认目标后才可推送](docs/repo.png)
 
@@ -123,7 +134,7 @@ cover: "/images/island.webp"
 
 我把第一篇文章发布到自己的博客。
 
-![海岸](/images/dawn.webp)
+![海岸](/images/tide.webp)
 ```
 
 - **网页写作**。在自己的 GitHub 仓库创建文件并提交，等待部署。文章链接为 `/posts/first-note`。杂谈可以额外写 `mood`，说说可参考 `moments/coast.md` 的 `images` 和 `location`。
@@ -152,7 +163,7 @@ cover: "/images/island.webp"
 
 **评论和留言板**。按 [Giscus 配置页](https://giscus.app/zh-CN) 创建独立的公开 Discussions 仓库、启用 Discussions 并安装 Giscus。选择讨论分类，把生成的 `repo`、`repoId`、`category`、`categoryId` 填入评论系统配置或 `siteConfig.ts` 的 `giscusConfig`。部署后在 HTTPS 地址测试，四项留空则隐藏相关入口。网站源码仓库可保持私有。
 
-**音乐**。在音乐播放设置或 `cloudMusicIds` 中更换曲目 ID。音乐服务可能因网络、区域或曲目权限不可用。清空数组可取消默认歌单，模板不附带音频。
+**音乐**。默认 IDs 为 `1809646618`、`3361076230`、`1859390262`，来源为 [XinghuisamaBlogs 站点配置](https://github.com/heiehiehi/XinghuisamaBlogs/blob/a5d98c880af25e124d6b4c3130b2193efa90d923/XHBlogs/siteConfig.ts)。在音乐播放设置或 `cloudMusicIds` 中更换曲目 ID。音乐服务可能因网络、区域或曲目权限不可用。清空数组可取消默认歌单，模板不附带音频。
 
 **大肥鱼与猫咪**。打开 **宠物展示**，选择宠物、大小、动作、待办和碎碎念，点击 **保存到本地博客**。配置直接写入 `XHBlogs/data/petSelection.json`，发布源码后生效。访客待办保存在各自浏览器中。
 

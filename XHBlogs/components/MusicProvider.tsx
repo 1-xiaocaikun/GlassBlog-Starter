@@ -122,7 +122,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const lines = currentSong?.lyrics ?? [];
   const activeLyricIndex = lyricIndex(lines, currentTime);
   const currentLyric = currentSong ? lines[activeLyricIndex]?.text || "♪ 纯享音乐 ♪" : loadingMessage;
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(siteConfig.cloudMusicIds.length > 0);
 
   // 🌟 2. 新增音量和播放模式状态
   const [volume, setVolumeState] = useState(1);
@@ -169,7 +169,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
             id: song.id || song.url,
             title: song.name || '未知歌曲',
             artist: song.artist || song.author || '未知歌手',
-            cover: song.cover || song.pic || '/images/dawn.webp',
+            cover: song.cover || song.pic || '/images/briefing-default.svg',
             src: song.url,
             lyrics: song.lrc ? parseLrc(song.lrc) : []
           }));
