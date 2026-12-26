@@ -17,17 +17,17 @@
 | [Lumid0uce 的 PR #32](https://github.com/heiehiehi/XinghuisamaBlogs/pull/32) | Markdown 内容净化相关贡献。 |
 | [Bootstrap Icons](XHBlogs/public/icons-license.txt) | 图标保留原作者的 MIT 声明。其余依赖遵循各自许可证。 |
 
-模板附带虚构人物和故事、海边插画与猫咪图。月夜飞鹤图来自上游项目，不赶时间站的头像仅用于该站友链。详细出处见[素材说明](XHBlogs/public/NOTICE.txt)。默认沿用原项目的 3 个网易云曲目 ID。外部音乐的权利归相应权利人所有。发布者自行确认新增文章、图片、音频的授权。站主原创内容不会因使用模板而自动采用模板许可。
+模板附带虚构人物和故事、海边插画与猫咪图。月夜飞鹤图来自 XinghuisamaBlogs，灯笼壁纸来自不赶时间站。详细出处见[素材说明](XHBlogs/public/NOTICE.txt)。默认沿用原项目的 3 个网易云曲目 ID。外部音乐的权利归相应权利人所有。发布者自行确认新增文章、图片、音频的授权。站主原创内容不会因使用模板而自动采用模板许可。
 
 [English quick start](README_en.md) · [从模板创建博客](https://github.com/1-xiaocaikun/GlassBlog-Starter/generate) · [稳定版](https://github.com/1-xiaocaikun/GlassBlog-Starter/releases/latest)
 
 ## 02 · 先看看效果
 
-示例站「星汐邮局」里有一位周末值班的插画师、一只猫和一封找不到地址的信。首次部署就能看到 2 篇文章、2 篇杂谈、3 条说说、2 本相册、3 个项目和一张友链名片。评论、AI 聊天、选刊、外部图床按需启用。
+示例站「星汐邮局」里有一位周末值班的插画师、一只猫和一封找不到地址的信。首次部署就能看到 2 篇文章、2 篇杂谈、3 条说说、2 本相册、3 个项目和一张可复制的本站名片。评论、AI 聊天、选刊、外部图床按需启用。
 
 [读一封信](https://glassblog-test.vercel.app/posts/hello) · [翻看相册](https://glassblog-test.vercel.app/photowall) · [逛逛友链](https://glassblog-test.vercel.app/friends)
 
-插画随项目保存在站内。在线演示站另有一张站主个人网站的轮播壁纸，开源模板使用随附的夏夜祭插画。
+插画随项目保存在站内。模板默认不添加外部友链。演示站的友链由站主自行添加，你也可以在本地控制台的「友链」页面添加朋友的网站。
 
 **只想先上线？完成第 03 和 04 节即可。** 在 GitHub 网页就能编辑文章。第 05 节起介绍本地管理方式。[购买域名](#domain)是可选步骤。
 

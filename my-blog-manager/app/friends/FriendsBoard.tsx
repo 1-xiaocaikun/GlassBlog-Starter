@@ -150,7 +150,7 @@ export default function FriendsBoard() {
         </div>
         <div className="text-center md:text-left w-full">
           <h1 className="text-4xl font-black text-slate-900 dark:text-white mb-4 tracking-widest drop-shadow-sm uppercase">友链</h1>
-          <p className="text-slate-600 dark:text-slate-400 font-serif">从这里出发，去朋友家坐坐。</p>
+          <p className="text-slate-600 dark:text-slate-400 font-serif">{editableFriends.length ? '从这里出发，去朋友家坐坐。' : '第一张友链名片，留给来访的你。'}</p>
         </div>
       </div>
 

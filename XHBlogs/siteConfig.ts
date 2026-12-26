@@ -25,7 +25,7 @@ export const siteConfig = {
   // 设置壁纸组后，优先显示当前组内的图片。
   bgGroups: [],
   activeBgGroup: "default",
-  bgImages: ["/images/tide.webp", "/images/bridge.webp"],
+  bgImages: ["/images/tide.webp", "/images/lanterns.webp", "/images/bridge.webp"],
 
   // 4. 文章默认封面图 (当 Markdown 没写 cover 时显示)
   defaultPostCover: "/images/desk.webp",

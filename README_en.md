@@ -14,7 +14,7 @@ A Next.js blog with Markdown, notes, short updates, albums, a timeline, search, 
 
 [![Star Tide Post Office](XHBlogs/public/images/island.webp)](https://glassblog-test.vercel.app/)
 
-[Open the demo](https://glassblog-test.vercel.app/). The template uses its own summer festival illustration in place of one personal wallpaper on the demo. Only the XHBlogs directory is deployed.
+[Open the demo](https://glassblog-test.vercel.app/). The template includes artwork from XinghuisamaBlogs and zjliao.top. It starts with an empty friends list and a shareable card for your site. The demo owner added their own links. Only the XHBlogs directory is deployed.
 
 ## Launch on Vercel
 

@@ -50,7 +50,7 @@ export default function FriendsBoard() {
             友链
           </h1>
           <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif">
-            从这里出发，去朋友家坐坐。
+            {friendsData.length ? '从这里出发，去朋友家坐坐。' : '第一张友链名片，留给来访的你。'}
           </p>
         </div>
       </div>
